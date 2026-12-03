@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nsunny2772/dlq-recovery-mcp",
+  "title": "BullMQ Failed Job Inspector",
+  "description": "Inspect failed BullMQ jobs in Redis through a read-only MCP server.",
+  "repository": {
+    "url": "https://github.com/nsunny2772/dlq-recovery-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "dlq-recovery-mcp",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--transport",
+          "value": "stdio"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "DLQ_REDIS_URL",
+          "description": "Redis connection URL",
+          "isRequired": true
+        },
+        {
+          "name": "DLQ_BULLMQ_QUEUE",
+          "description": "BullMQ queue name",
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}

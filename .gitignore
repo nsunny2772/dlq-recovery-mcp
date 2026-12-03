@@ -1,0 +1,18 @@
+# Local configuration and tooling
+.env
+.env.*
+!.env.example
+.venv/
+.vscode/
+.agents/
+AGENTS.md
+CODING_PATTERNS.md
+PROJECT_CONTEXT.md
+PROGRESS.md
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
