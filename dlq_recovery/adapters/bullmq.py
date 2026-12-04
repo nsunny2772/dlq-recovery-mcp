@@ -1,26 +1,6 @@
-from pydantic import BaseModel, ConfigDict
 from redis.asyncio import Redis
 
-
-class Record(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
-
-class FailedQueueJob(Record):
-    job_id: str
-    name: str
-    failed_reason: str | None
-    attempts_made: int | None
-    created_at_ms: int | None
-    failed_at_ms: int
-
-
-class FailedJobsPage(Record):
-    queue_name: str
-    limit: int
-    offset: int
-    next_offset: int | None
-    jobs: tuple[FailedQueueJob, ...]
+from ..models import FailedJobsPage, FailedQueueJob
 
 
 async def read_failed_jobs(
