@@ -5,7 +5,8 @@
       "command": "uvx",
       "args": ["dlq-recovery-mcp", "--transport", "stdio"],
       "env": {
-        "DLQ_REDIS_URL": "${DLQ_REDIS_URL:-redis://127.0.0.1:6379/0}",
+        "DLQ_PROVIDER": "bullmq",
+        "DLQ_REDIS_URL": "${DLQ_REDIS_URL}",
         "DLQ_BULLMQ_QUEUE": "${DLQ_BULLMQ_QUEUE}"
       }
     }

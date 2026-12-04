@@ -5,6 +5,11 @@ on:
     branches:
       - main
   pull_request:
+  workflow_call:
+    inputs:
+      upload_distributions:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,10 +17,29 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
-      - run: uv run --locked python -m compileall -q dlq_recovery
-      - run: uv run --locked dlq-recovery-mcp --help
+      - run: uv sync --locked --extra sqs --extra kafka
+      - run: uv run --locked --extra sqs --extra kafka python -m unittest discover -s tests -v
+        env:
+          DLQ_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+      - run: uv run --locked --extra sqs --extra kafka python -m compileall -q dlq_recovery
+      - run: uv run --locked --extra sqs --extra kafka dlq-recovery-mcp --help
       - run: uv build
+      - uses: actions/upload-artifact@v4
+        if: inputs.upload_distributions
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error
